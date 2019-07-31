@@ -1,14 +1,14 @@
 We'll support three bankswitch modes -- disabled (no support for bankswitching), absolute (bankswitching is detected by the JIT only) and indirect (all address modes can cause a bankswtich).
 
-### absolute bankswitching
+### Absolute Bankswitching
 
 When the addressing mode indicates an absolute memory location, then it's possible for the JIT to know that a bankswitch will occur and terminate the compiled block at that point with a special bankswitch handler call at the end. This is the fastest bankswitching mode and is probably the most common.
 
-### indirect bankswitching
+### Indirect Bankswitching
 
 To handle indirect bankswitching we need to test any write that does not have a fixed address; this is done with a MASK (AND) and TEST (CMP). If the address match is successful, then we need to jump to a special exit handler which will call the bankswitch subroutine and immediately exit at the specified address. I'm honestly not certain any program would use this method of bankswitching, so it should suffice to use absolute banckswitching.
 
-### bankswitch mask
+### Bankswitch Mask
 
 Amiga, Atari ST and X68000 -- did not use bankswitching.
 
