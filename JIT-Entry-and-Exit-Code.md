@@ -1,4 +1,4 @@
-## entry code
+## Entry Code
 
 The JIT only runs user opcodes; as such, we will only save the address and data registers before jumping. This is simply:
 ```
@@ -8,11 +8,11 @@ movem.l jit_state,a0-a7/d1-d7    ; restore our JIT state
 move.w #$C000,_intena            ; enable interrupts
 ```        
 
-## exit code
+## Exit Code
 
 Once complete, obviously the reverse of the above is required. We also need to eat some CPU cycles (for timing) and return the NEXT entry point decided by the flow-control instruction we're handling as the last instruction. This will be dependant upon the opcode we're emulating.
 
-## jump exit handlers
+## Jump Exit Handlers
 
 When we need to terminate our block because of an unconditional jump or unhandled branch, we need to store the destination PC for the JIT engine to re-enter.
 
