@@ -1,7 +1,5 @@
 Generally, the main problem is with addressing memory. We'll use the 68020's base-displacement modes to add a 32-bit offset for all operations. This only needs to handle 68000 addressing modes.
 
-**Note** that for simplicity, monkeymonkeyjit assumes a flat, 16MB block of memory has been allocated for the JIT.
-
 In any addressing mode where the 68K code is already using a displacement; this displacement needs to be adjusted to long word with the base_addresses added to it. When handling 68000 original code, the address may need to be bound to a 16MB region and shouldn't "leak" into memory before or after.
 
 ```
