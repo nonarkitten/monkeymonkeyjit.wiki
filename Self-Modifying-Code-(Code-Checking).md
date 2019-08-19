@@ -10,3 +10,5 @@ Sega Mega Drive: $FF
 Commodore Amiga: $00-$9F, $C0-$D7
 Atari ST:        $00-$CF
 ```
+
+Note that this is not (necessarily) the same as "Paged Memory Mode". The JIT itself is performing this lookup before entering a block of code. Only memory within these regions will get checked -- all other memory locations will be JIT-ed only once.
